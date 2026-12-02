@@ -32,7 +32,9 @@
       "tag": "c:molten_cast_iron"
     },
     {
-      "item": "minecraft:netherite_scrap"
+      "type": "neoforge:tag",
+      "amount": 90,
+      "tag": "c:molten_ancient_scrap"
     }
   ],
   "results": [

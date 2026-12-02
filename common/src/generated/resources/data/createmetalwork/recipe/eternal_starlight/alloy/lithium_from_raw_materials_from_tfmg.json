@@ -1,0 +1,81 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "eternal_starlight"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:raw_materials/lithium"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "tfmg"
+    }
+  ],
+  "type": "eternal_starlight:alloy",
+  "burn_time": 400,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "eternal_starlight"
+      ]
+    },
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:raw_materials/lithium"
+      ]
+    },
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "tfmg"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:raw_materials/lithium"
+    },
+    {
+      "tag": "c:raw_materials/lithium"
+    },
+    {
+      "item": "eternal_starlight:saltpeter_powder"
+    }
+  ],
+  "results": [
+    {
+      "amount": 3,
+      "item": {
+        "id": "tfmg:lithium_ingot"
+      }
+    },
+    {
+      "amount": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": 0
+      },
+      "item": {
+        "id": "eternal_starlight:dimslag"
+      }
+    },
+    {
+      "amount": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": 0
+      },
+      "item": {
+        "id": "eternal_starlight:dimslag"
+      }
+    }
+  ]
+}

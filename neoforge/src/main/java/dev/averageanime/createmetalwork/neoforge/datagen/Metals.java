@@ -17,6 +17,13 @@ public final class Metals {
     public static final String MEKANISM = "mekanism";
     public static final String BETTER_END = "betterend";
     public static final String BETTER_NETHER = "betternether";
+    public static final String PROPULSION = "createpropulsion";
+    public static final String GALOSPHERE = "galosphere";
+    // Oreganized is a jar-in-jar of modules; "oreganized" is the outer mod, and every module registers
+    // into that one namespace, so the outer id gates them all.
+    public static final String OREGANIZED = "oreganized";
+    public static final String ETERNAL_STARLIGHT = "eternal_starlight";
+    public static final String ENDERSCAPE = "enderscape";
 
     private static final List<String> SHARED = List.of(METALLURGY, ATO);
 
@@ -31,6 +38,11 @@ public final class Metals {
                     Source.always("minecraft:copper_ingot", null, "minecraft:copper_block")),
             metal("netherite", Heat.HEATED, SHARED,
                     Source.always("minecraft:netherite_ingot", null, "minecraft:netherite_block")),
+            // What ancient debris yields before it is netherite: vanilla's netherite scrap is its raw form,
+            // and it is alloyed with gold into netherite. Deliberately unsourced, so nothing casts back
+            // into scrap -- scrap crushes into crushed ancient scrap, which melts at twice a scrap's 90 mB,
+            // so a cast back would pay two scrap for one.
+            unsourced("ancient_scrap", Heat.HEATED),
             metal("zinc", Heat.HEATED, SHARED,
                     Source.always("create:zinc_ingot", "create:zinc_nugget", "create:zinc_block")),
             metal("brass", Heat.HEATED, SHARED,
@@ -74,7 +86,9 @@ public final class Metals {
 
             metal("aluminum", Heat.HEATED, SHARED, Source.standard(ATO, "aluminum"),
                     Source.standard(TFMG, "aluminum")),
-            metal("electrum", Heat.HEATED, SHARED, Source.standard(ATO, "electrum")),
+            // Oreganized's electrum is the fallback where neither ATO nor Metallurgy supplies one.
+            metal("electrum", Heat.HEATED, SHARED, Source.standard(ATO, "electrum"),
+                    Source.standard(OREGANIZED, "electrum")),
             metal("enderium", Heat.HEATED, List.of(ATO), Source.standard(ATO, "enderium")),
             // ATO registers these fluids and ships no recipe that uses any of them, so until these entries
             // they were inert. Constantan also has TFMG's ingot, and our own fluid for a TFMG pack with
@@ -94,17 +108,21 @@ public final class Metals {
                             "createmetallurgy:obdurium_block")),
             unsourced("necromium", Heat.SUPERHEATED, List.of(METALLURGY)),
             unsourced("void_steel", Heat.SUPERHEATED, List.of(METALLURGY)),
-            metal("lead", Heat.HEATED, SHARED, Source.standard(ATO, "lead"),
-                    mekanism("lead"), Source.standard(TFMG, "lead")),
+            // Oreganized ships its own oreganized:molten_lead and tags it c:molten_lead, so it is a third
+            // owner and ours stands aside for it. It valued a block at 1000 mB; oreganizedLead restates
+            // its two Create recipes at BLOCK, or melting a block and casting it back paid eleven ingots.
+            metal("lead", Heat.HEATED, List.of(METALLURGY, ATO, OREGANIZED), Source.standard(ATO, "lead"),
+                    mekanism("lead"), Source.standard(TFMG, "lead"), Source.standard(OREGANIZED, "lead")),
             metal("nickel", Heat.HEATED, SHARED, Source.standard(ATO, "nickel"),
                     Source.standard(TFMG, "nickel")),
             metal("osmium", Heat.HEATED, SHARED, Source.standard(ATO, "osmium"),
                     mekanism("osmium"), Source.standard(MYTHIC_METALS, "osmium")),
-            // Mythic Metals' platinum is what star platinum alloys from, in a pack without ATO.
+            // Mythic Metals' platinum is what star platinum alloys from, in a pack without ATO. Create
+            // Propulsion's is the last fallback; it has the full ore chain but no fluid of its own.
             metal("platinum", Heat.HEATED, List.of(ATO), Source.standard(ATO, "platinum"),
-                    Source.standard(MYTHIC_METALS, "platinum")),
+                    Source.standard(MYTHIC_METALS, "platinum"), Source.standard(PROPULSION, "platinum")),
             metal("silver", Heat.HEATED, SHARED, Source.standard(ATO, "silver"),
-                    Source.standard(MYTHIC_METALS, "silver")),
+                    Source.standard(MYTHIC_METALS, "silver"), Source.standard(OREGANIZED, "silver")),
             // Metallurgy supplies the solid forms, and Northstar where Metallurgy is absent -- which is
             // exactly when our own molten tungsten registers.
             metal("tungsten", Heat.HEATED, List.of(METALLURGY), Source.standard(METALLURGY, "tungsten"),
@@ -133,7 +151,9 @@ public final class Metals {
             metal("midas_gold", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "midas_gold")),
             metal("mythril", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "mythril")),
             metal("orichalcum", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "orichalcum")),
-            metal("palladium", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "palladium")),
+            // Galosphere 1.5 traded its silver for palladium, with the same standard ids as Mythic Metals.
+            metal("palladium", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "palladium"),
+                    Source.standard(GALOSPHERE, "palladium")),
             metal("prometheum", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "prometheum")),
             metal("quadrillum", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "quadrillum")),
             metal("runite", Heat.HEATED, List.of(), Source.standard(MYTHIC_METALS, "runite")),
@@ -188,7 +208,25 @@ public final class Metals {
             // TFMG calls this one liquid_silicon rather than molten_silicon, so the owner entry names
             // the fluid outright instead of letting it be derived from the metal.
             metal("silicon", Heat.HEATED, List.of("tfmg:liquid_silicon"),
-                    Source.from(TFMG, "tfmg:silicon_ingot", null, null)));
+                    Source.from(TFMG, "tfmg:silicon_ingot", null, null)),
+
+            // Eternal Starlight's, none of which has a molten form anywhere else. Deepsilver, aethersent
+            // and amaramber are mined; golem steel and unrealium are its alloy furnace's alloys of
+            // deepsilver. Amaramber has no ingot block -- its raw block is decorative -- and thermal
+            // springstone is only an ingot, smelted out of the stone of the same name.
+            metal("deepsilver", Heat.HEATED, List.of(), Source.standard(ETERNAL_STARLIGHT, "deepsilver")),
+            metal("aethersent", Heat.HEATED, List.of(), Source.standard(ETERNAL_STARLIGHT, "aethersent")),
+            metal("amaramber", Heat.HEATED, List.of(),
+                    Source.from(ETERNAL_STARLIGHT, "eternal_starlight:amaramber_ingot",
+                            "eternal_starlight:amaramber_nugget", null)),
+            metal("golem_steel", Heat.HEATED, List.of(), Source.standard(ETERNAL_STARLIGHT, "golem_steel")),
+            metal("unrealium", Heat.HEATED, List.of(), Source.standard(ETERNAL_STARLIGHT, "unrealium")),
+            metal("thermal_springstone", Heat.HEATED, List.of(),
+                    Source.from(ETERNAL_STARLIGHT, "eternal_starlight:thermal_springstone_ingot", null, null)),
+
+            // Enderscape's, mined from end stone and mirestone. It ships the full standard set, raw block
+            // included, and publishes every c: tag for it.
+            metal("shadoline", Heat.HEATED, List.of(), Source.standard(ENDERSCAPE, "shadoline")));
 
     /** Mekanism spells its solids prefix-first: {@code ingot_tin}, not {@code tin_ingot}. */
     private static Source mekanism(String metal) {

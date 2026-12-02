@@ -1,0 +1,89 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "eternal_starlight"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ingots/cast_iron"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createbigcannons"
+    }
+  ],
+  "type": "eternal_starlight:alloy",
+  "burn_time": 400,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "eternal_starlight"
+      ]
+    },
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "createbigcannons"
+      ]
+    },
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:ingots/cast_iron"
+      ]
+    },
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "createbigcannons"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "tag": "c:ingots/cast_iron"
+    },
+    {
+      "item": "minecraft:netherite_scrap"
+    }
+  ],
+  "results": [
+    {
+      "amount": 8,
+      "item": {
+        "id": "createbigcannons:nethersteel_ingot"
+      }
+    }
+  ]
+}

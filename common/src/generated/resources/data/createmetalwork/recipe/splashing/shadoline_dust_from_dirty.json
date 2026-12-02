@@ -1,0 +1,59 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "create"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:dirty_dusts/shadoline"
+      }
+    },
+    {
+      "type": "createmetalwork:enabled",
+      "ids": [
+        "shadoline_dust",
+        "dirty_shadoline_dust"
+      ]
+    }
+  ],
+  "type": "create:splashing",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "create"
+      ]
+    },
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:dirty_dusts/shadoline"
+      ]
+    },
+    {
+      "condition": "createmetalwork:enabled",
+      "ids": [
+        "shadoline_dust",
+        "dirty_shadoline_dust"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:dirty_dusts/shadoline"
+    }
+  ],
+  "results": [
+    {
+      "id": "createmetalwork:shadoline_dust"
+    },
+    {
+      "chance": 0.5,
+      "id": "enderscape:nebulite_shards"
+    }
+  ]
+}

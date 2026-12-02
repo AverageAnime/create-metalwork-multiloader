@@ -18,7 +18,9 @@ Read the full changelog [here](https://github.com/AverageAnime/create-metalwork-
 
 Information regarding compatibility with other mods can be found [here](https://github.com/AverageAnime/create-metalwork-multiloader/wiki/Compatibility).
 
-### **Item Preview (3.0.0)**
+### **Item Preview (3.2.0)**
+![metalworkbucketprev320](https://github.com/user-attachments/assets/6ab4f5dc-0afa-41e5-bc64-1d58c84508ec)
+![bucketprev320](https://github.com/user-attachments/assets/68d70060-f1e1-48d4-b1f3-42423aa1c7c2)
 
 ### **My Other Mods**
 * [Create: Engineers](https://www.curseforge.com/minecraft/mc-mods/create-engineers)

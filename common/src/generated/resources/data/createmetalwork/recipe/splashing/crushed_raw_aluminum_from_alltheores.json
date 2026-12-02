@@ -8,14 +8,14 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:mod_loaded",
-        "modid": "immersiveengineering"
+        "modid": "ic2"
       }
     },
     {
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:mod_loaded",
-        "modid": "ic2"
+        "modid": "immersiveengineering"
       }
     },
     {
@@ -36,7 +36,7 @@
       "value": {
         "condition": "fabric:all_mods_loaded",
         "values": [
-          "immersiveengineering"
+          "ic2"
         ]
       }
     },
@@ -45,7 +45,7 @@
       "value": {
         "condition": "fabric:all_mods_loaded",
         "values": [
-          "ic2"
+          "immersiveengineering"
         ]
       }
     },

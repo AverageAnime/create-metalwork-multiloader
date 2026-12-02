@@ -1,0 +1,78 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "eternal_starlight"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:ores/tungsten"
+      }
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    }
+  ],
+  "type": "eternal_starlight:alloy",
+  "burn_time": 400,
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "eternal_starlight"
+      ]
+    },
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:ores/tungsten"
+      ]
+    },
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "createmetallurgy"
+      ]
+    }
+  ],
+  "ingredients": [
+    {
+      "tag": "c:ores/tungsten"
+    },
+    {
+      "item": "eternal_starlight:saltpeter_powder"
+    }
+  ],
+  "results": [
+    {
+      "amount": 2,
+      "item": {
+        "id": "createmetallurgy:tungsten_ingot"
+      }
+    },
+    {
+      "amount": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": 0
+      },
+      "item": {
+        "id": "eternal_starlight:dimslag"
+      }
+    },
+    {
+      "amount": {
+        "type": "minecraft:uniform",
+        "max_inclusive": 2,
+        "min_inclusive": 0
+      },
+      "item": {
+        "id": "eternal_starlight:dimslag"
+      }
+    }
+  ]
+}

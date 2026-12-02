@@ -25,10 +25,11 @@ public class MetalworkTagProvider extends IntrinsicHolderTagsProvider<Item> {
     private static final List<String> DUSTS = List.of(
             "adamantite", "andesite", "aquarium", "banglum", "carmot",
             "cincinnasite", "kyber", "lead", "lithium", "manganese",
-            "midas_gold", "mythril", "netherite_scrap", "nickel", "orichalcum",
+            "midas_gold", "mythril", "ancient_scrap", "nickel", "orichalcum",
             "palladium", "prometheum", "quadrillum", "runite", "starrite",
             "stormyx", "thallasium", "tin", "titanium", "tungsten",
-            "copper", "gold", "iron", "zinc", "aluminum", "osmium", "platinum", "silver", "uranium");
+            "copper", "gold", "iron", "zinc", "aluminum", "osmium", "platinum", "silver", "uranium",
+            "deepsilver", "aethersent", "amaramber", "shadoline");
 
     private static final List<String> MYTHIC_DUSTS = List.of(
             "adamantite", "aquarium", "banglum", "bronze", "carmot", "celestium", "copper", "durasteel",
@@ -103,7 +104,11 @@ public class MetalworkTagProvider extends IntrinsicHolderTagsProvider<Item> {
 
         // The two crushed intermediates that have recipes on both sides.
         appender.tag(conventional("crushed_raw_materials/andesite")).addOptional(own("crushed_andesite"));
-        appender.tag(conventional("crushed_raw_materials/netherite_scrap")).addOptional(own("crushed_netherite_scrap"));
+        appender.tag(conventional("crushed_raw_materials/ancient_scrap")).addOptional(own("crushed_ancient_scrap"));
+        // Vanilla's netherite scrap is ancient scrap's raw form, one per ancient debris, and nothing else
+        // tags it as one. This is what puts it through the raw-ore melts, slag and all.
+        appender.tag(conventional("raw_materials/ancient_scrap"))
+                .addOptional(ResourceLocation.parse("minecraft:netherite_scrap"));
         // Metallurgy and Northstar each ship a crushed tungsten and tag it only under the flat
         // c:crushed_raw_materials, so without this every crushed-tungsten recipe keyed on the metal
         // missed Metallurgy's, the one most packs have.
@@ -135,6 +140,9 @@ public class MetalworkTagProvider extends IntrinsicHolderTagsProvider<Item> {
         appender.tag(conventional("raw_materials/cincinnasite"))
                 .addOptional(ResourceLocation.parse("betternether:cincinnasite"));
 
+        // Eternal Starlight's dimslag is deliberately not one of these. Its alloy furnace throws off up to
+        // six per operation for free, so in c:slag it would make SOD's slag washing a source of nuggets.
+        //
         // TFMG's, Metallurgy's and Simple Ore Doubling's solid slag, for the recipes
         // MetalworkRecipeProvider.slagSolids restates on these tags. All three are put on one rate there,
         // a block being nine slag, so any of them stands in for any other.

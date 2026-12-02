@@ -165,6 +165,11 @@ public final class MetalworkRecipeProvider implements DataProvider {
         vatLeaching(emit);
         vatSlagRecovery(emit);
         bigCannonsParity(emit);
+        eternalStarlightMelts(emit);
+        alloyFurnace(emit);
+        oreganizedLead(foreign);
+        propulsionCrushing(foreign);
+        galosphereSilver(foreign);
 
         return CompletableFuture.allOf(written.toArray(CompletableFuture[]::new));
     }
@@ -332,25 +337,30 @@ public final class MetalworkRecipeProvider implements DataProvider {
                     List.of());
         }
 
-        // Vanilla smiths four gold and four scrap into one netherite ingot.
-        alloy(emit, "molten_netherite_from_molten_gold", "netherite", Metal.Heat.HEATED, UNIT * 2,
+        // Vanilla smiths four gold and four scrap into one netherite ingot; doubled, as every alloy is.
+        alloy(emit, "molten_netherite_from_molten_ancient_scrap", "netherite", Metal.Heat.HEATED, UNIT * 2,
                 List.of(fluidIngredient("c:molten_gold", UNIT * 4),
-                        tagIngredient("c:crushed_raw_materials/netherite_scrap"),
-                        tagIngredient("c:crushed_raw_materials/netherite_scrap"),
-                        tagIngredient("c:crushed_raw_materials/netherite_scrap"),
-                        tagIngredient("c:crushed_raw_materials/netherite_scrap")),
+                        fluidIngredient("c:molten_ancient_scrap", UNIT * 4)),
                 List.of());
 
-        // Scrap is not netherite, so its dust gets no melt of its own; it feeds the same alloy the
-        // crushed form does, at the same four-to-an-ingot rate.
+        // The same ratio counting four crushed or four dust as four scrap, without melting them first.
+        // Kept beside the fluid route as a cheaper alternative: it forgoes the crushed melt's doubling, so
+        // it pays half as much netherite per crushed ancient scrap.
+        alloy(emit, "molten_netherite_from_molten_gold", "netherite", Metal.Heat.HEATED, UNIT * 2,
+                List.of(fluidIngredient("c:molten_gold", UNIT * 4),
+                        tagIngredient("c:crushed_raw_materials/ancient_scrap"),
+                        tagIngredient("c:crushed_raw_materials/ancient_scrap"),
+                        tagIngredient("c:crushed_raw_materials/ancient_scrap"),
+                        tagIngredient("c:crushed_raw_materials/ancient_scrap")),
+                List.of());
         alloy(emit, "molten_netherite_from_molten_gold_and_dust", "netherite", Metal.Heat.HEATED,
                 UNIT * 2,
                 List.of(fluidIngredient("c:molten_gold", UNIT * 4),
-                        tagIngredient("c:dusts/netherite_scrap"),
-                        tagIngredient("c:dusts/netherite_scrap"),
-                        tagIngredient("c:dusts/netherite_scrap"),
-                        tagIngredient("c:dusts/netherite_scrap")),
-                List.of(hasItems("c:dusts/netherite_scrap")));
+                        tagIngredient("c:dusts/ancient_scrap"),
+                        tagIngredient("c:dusts/ancient_scrap"),
+                        tagIngredient("c:dusts/ancient_scrap"),
+                        tagIngredient("c:dusts/ancient_scrap")),
+                List.of(hasItems("c:dusts/ancient_scrap")));
 
         alloy(emit, "molten_steel_from_molten_iron", "steel", Metal.Heat.HEATED, UNIT * 2,
                 List.of(fluidIngredient("c:molten_iron", UNIT), tagIngredient("minecraft:coals")),
@@ -403,17 +413,17 @@ public final class MetalworkRecipeProvider implements DataProvider {
         andesite.addProperty("processing_time", 400);
         emit.accept("crushing", "crushed_andesite_from_andesite", andesite);
 
-        // Scrap is netherite's raw form, one per ancient debris as one raw iron per iron ore, so it takes
-        // the raw shape and the debris takes the ore-block one.
+        // Netherite scrap is ancient scrap's raw form, one per ancient debris as one raw iron per iron ore,
+        // so it takes the raw shape and the debris takes the ore-block one.
         JsonObject scrap = recipe("create:crushing",
-                List.of(CREATE, enabled("crushed_netherite_scrap")));
+                List.of(CREATE, enabled("crushed_ancient_scrap")));
         scrap.add("ingredients", array(itemIngredient("minecraft:netherite_scrap")));
         scrap.add("results", array(
-                itemResult("createmetalwork:crushed_netherite_scrap"),
+                itemResult("createmetalwork:crushed_ancient_scrap"),
                 chanceResult("create:experience_nugget", 0.75)));
         scrap.addProperty("processing_time", CRUSH_TIME);
-        emit.accept("crushing", "crushed_netherite_scrap_from_scrap", scrap);
-        oreCrushing(emit, "crushed_netherite_scrap", "minecraft:ancient_debris", "minecraft:netherrack");
+        emit.accept("crushing", "crushed_ancient_scrap_from_netherite_scrap", scrap);
+        oreCrushing(emit, "crushed_ancient_scrap", "minecraft:ancient_debris", "minecraft:netherrack");
 
         ownCrushing(emit);
     }
@@ -544,12 +554,14 @@ public final class MetalworkRecipeProvider implements DataProvider {
     /**
      * Metals whose {@code crushed_raw_*} is ours, so we are the only possible source. Tungsten is
      * absent: Metallurgy and Northstar each ship and crush their own. Titanium and iridium have raw
-     * ores in Northstar and ATO but no crushed form anywhere, so without these the chain stopped at raw.
+     * ores in Northstar and ATO but no crushed form anywhere, so without these the chain stopped at raw;
+     * the same holds for Eternal Starlight's three raw ores and Enderscape's shadoline.
      */
     private static final List<String> OWN_CRUSHED = List.of(
             "adamantite", "aquarium", "banglum", "carmot", "cincinnasite", "iridium", "kyber",
             "manganese", "midas_gold", "mythril", "orichalcum", "palladium", "prometheum", "quadrillum",
-            "runite", "stormyx", "thallasium", "titanium");
+            "runite", "stormyx", "thallasium", "titanium", "deepsilver", "aethersent", "amaramber",
+            "shadoline");
 
     private static final List<Crushed> CRUSHED = List.of(
             // Create's thirteen, less the four SOD covers and the quicksilver we have no metal for.
@@ -575,8 +587,10 @@ public final class MetalworkRecipeProvider implements DataProvider {
             crushed("cincinnasite"), crushed("kyber"), crushed("manganese"), crushed("midas_gold"),
             crushed("mythril"), crushed("orichalcum"), crushed("palladium"), crushed("prometheum"),
             crushed("quadrillum"), crushed("runite"), crushed("stormyx"), crushed("thallasium"),
-            // Ours as well, for Northstar's and ATO's raw ores.
-            crushed("iridium"), crushed("titanium"));
+            // Ours as well, for Northstar's, ATO's, Eternal Starlight's and Enderscape's raw ores.
+            crushed("iridium"), crushed("titanium"),
+            crushed("deepsilver"), crushed("aethersent"), crushed("amaramber"),
+            crushed("shadoline"));
 
     private static String crushedId(String owner, String metal) {
         String namespace = owner != null ? owner : CreateMetalworkCommon.MOD_ID;
@@ -587,9 +601,9 @@ public final class MetalworkRecipeProvider implements DataProvider {
         List<Doubling> subjects = new ArrayList<>(List.of(
                 new Doubling("crushed_andesite", itemIngredient("minecraft:andesite"),
                         "createmetalwork:crushed_andesite", 9, List.of(), 0, List.of()),
-                new Doubling("crushed_netherite_scrap", itemIngredient("minecraft:netherite_scrap"),
-                        "createmetalwork:crushed_netherite_scrap", 1,
-                        List.of(chanceResult("createmetalwork:crushed_netherite_scrap", 0.5),
+                new Doubling("crushed_ancient_scrap", itemIngredient("minecraft:netherite_scrap"),
+                        "createmetalwork:crushed_ancient_scrap", 1,
+                        List.of(chanceResult("createmetalwork:crushed_ancient_scrap", 0.5),
                                 itemResult(SOD + ":slag")),
                         700, List.of())));
 
@@ -679,7 +693,7 @@ public final class MetalworkRecipeProvider implements DataProvider {
             dust("manganese", "minecraft:iron_nugget"),
             dust("midas_gold", QUARTZ),
             dust("mythril", FLINT),
-            dust("netherite_scrap", "minecraft:gold_nugget*2"),
+            dust("ancient_scrap", "minecraft:gold_nugget*2"),
             // Nickel ore is mined with copper ore, and the two are refined apart.
             dust("nickel", "create:copper_nugget", Metals.ATO),
             // Orichalcum is the copper alloy of myth.
@@ -700,6 +714,17 @@ public final class MetalworkRecipeProvider implements DataProvider {
             // ATO's own iridium processing gives up osmium as its byproduct. Only ATO has iridium, so its
             // dusts are always the ones used; ours is never registered.
             dust("iridium", "alltheores:osmium_nugget", Metals.ATO),
+            // Eternal Starlight's. Saltpeter is the flux its own alloy furnace refines deepsilver with, and
+            // the two ores share the same host rocks. Aethersent is meteoric, raw amaramber is worked with
+            // deepslate. Safe to name its items: these dusts register only with it installed.
+            dust("deepsilver", "eternal_starlight:saltpeter_powder"),
+            dust("aethersent", "minecraft:glowstone_dust"),
+            dust("amaramber", FLINT),
+            // Enderscape's. Shadoline and nebulite ores generate in the same end stone and mirestone, as
+            // deepsilver and saltpeter share theirs. Shards rather than nebulite itself: four make one gem,
+            // so a byproduct of them does not hand out the gem outright. Safe to name: these dusts register
+            // only with Enderscape installed.
+            dust("shadoline", "enderscape:nebulite_shards"),
             // A gold nugget, as Metallurgy's own dirty tungsten washes; washTungsten brings Northstar's
             // crushed tungsten in line with it.
             dust("tungsten", "minecraft:gold_nugget", Metals.METALLURGY),
@@ -737,7 +762,6 @@ public final class MetalworkRecipeProvider implements DataProvider {
             String dirtyTag = "c:dirty_dusts/" + dust.metal();
 
             for (Variant<String> owner : dustVariants(dust)) {
-                String clean = dustId(owner.value(), dust.metal(), false);
                 String dirty = dustId(owner.value(), dust.metal(), true);
 
                 // Metallurgy ships this millstone-and-fan chain itself, in Create's namespace, for
@@ -759,20 +783,25 @@ public final class MetalworkRecipeProvider implements DataProvider {
                     emit.accept("milling", "dirty_" + dust.metal() + "_dust" + owner.suffix(), milling);
 
                     // Fan washing has no processing time, and Create rejects a recipe that gives one.
-                    List<LoadCondition> wash = new ArrayList<>();
-                    wash.add(CREATE);
-                    wash.add(hasItems(dirtyTag));
-                    wash.addAll(owner.conditions());
-                    if (owner.value() == null) wash.add(enabled(ownId(clean), ownId(dirty)));
+                    for (Variant<String> washed : cleanVariants(dust, owner)) {
+                        String clean = washed.value();
+                        List<LoadCondition> wash = new ArrayList<>();
+                        wash.add(CREATE);
+                        wash.add(hasItems(dirtyTag));
+                        wash.addAll(owner.conditions());
+                        wash.addAll(washed.conditions());
+                        if (owner.value() == null) wash.add(enabledOwn(clean, dirty));
 
-                    for (Variant<String> by : byproducts(dust.washed())) {
-                        List<LoadCondition> conditions = both(wash, by.conditions());
-                        if (conditions == null) continue;
-                        JsonObject splashing = recipe("create:splashing", conditions);
-                        splashing.add("ingredients", array(tagIngredient(dirtyTag)));
-                        splashing.add("results", array(itemResult(clean), washBonus(by.value())));
-                        emit.accept("splashing", dust.metal() + "_dust_from_dirty"
-                                + bySuffix(owner.suffix(), by), splashing);
+                        String suffix = owner.suffix() + washed.suffix();
+                        for (Variant<String> by : byproducts(dust.washed())) {
+                            List<LoadCondition> conditions = both(wash, by.conditions());
+                            if (conditions == null) continue;
+                            JsonObject splashing = recipe("create:splashing", conditions);
+                            splashing.add("ingredients", array(tagIngredient(dirtyTag)));
+                            splashing.add("results", array(itemResult(clean), washBonus(by.value())));
+                            emit.accept("splashing", dust.metal() + "_dust_from_dirty"
+                                    + bySuffix(suffix, by), splashing);
+                        }
                     }
                 }
 
@@ -786,17 +815,22 @@ public final class MetalworkRecipeProvider implements DataProvider {
                 // gravel to flint, the wheels crush it to sand). 400 ticks is Create's figure for every
                 // raw-ore crushing recipe, and being slower per operation than the 150-tick millstone
                 // is what leaves that tier a niche: faster per tick, and the only source of byproducts.
-                List<LoadCondition> wheels = new ArrayList<>();
-                wheels.add(CREATE);
-                wheels.add(hasItems(crushedTag));
-                wheels.addAll(owner.conditions());
-                if (owner.value() == null) wheels.add(enabled(ownId(clean)));
+                for (Variant<String> crushed : cleanVariants(dust, owner)) {
+                    String clean = crushed.value();
+                    List<LoadCondition> wheels = new ArrayList<>();
+                    wheels.add(CREATE);
+                    wheels.add(hasItems(crushedTag));
+                    wheels.addAll(owner.conditions());
+                    wheels.addAll(crushed.conditions());
+                    if (owner.value() == null && ownId(clean) != null) wheels.add(enabled(ownId(clean)));
 
-                JsonObject crushing = recipe("create:crushing", wheels);
-                crushing.add("ingredients", array(tagIngredient(crushedTag)));
-                crushing.addProperty("processing_time", CRUSH_TIME);
-                crushing.add("results", array(itemResult(clean, 2), chanceResult(clean, 0.5)));
-                emit.accept("crushing", dust.metal() + "_dust_from_crushed" + owner.suffix(), crushing);
+                    JsonObject crushing = recipe("create:crushing", wheels);
+                    crushing.add("ingredients", array(tagIngredient(crushedTag)));
+                    crushing.addProperty("processing_time", CRUSH_TIME);
+                    crushing.add("results", array(itemResult(clean, 2), chanceResult(clean, 0.5)));
+                    emit.accept("crushing", dust.metal() + "_dust_from_crushed" + owner.suffix() + crushed.suffix(),
+                            crushing);
+                }
             }
         }
     }
@@ -863,8 +897,8 @@ public final class MetalworkRecipeProvider implements DataProvider {
                             "immersiveengineering", "immersiveengineering:nugget_nickel",
                             "thermal", "thermal:nickel_nugget"),
                     "osmium", java.util.Map.of("mekanism", "mekanism:nugget_osmium"),
+                    // Galosphere is absent on purpose: see galosphereSilver.
                     "silver", java.util.Map.of(
-                            "galosphere", "galosphere:silver_nugget",
                             "ic2", "ic2:nugget_silver",
                             "iceandfire", "iceandfire:silver_nugget",
                             "immersiveengineering", "immersiveengineering:nugget_silver",
@@ -878,9 +912,18 @@ public final class MetalworkRecipeProvider implements DataProvider {
                             "ic2", "ic2:nugget_uranium",
                             "immersiveengineering", "immersiveengineering:nugget_uranium",
                             "mekanism", "mekanism:nugget_uranium"),
-                    // Neither Create nor any mod washes these two, though both crushed ores exist.
+                    // Create washes neither of these, though both crushed ores exist. Create Propulsion
+                    // washes platinum itself -- see THEIR_WASHING.
                     "platinum", java.util.Map.of(),
                     "lithium", java.util.Map.of());
+
+    /**
+     * Mods that wash one of Create's compat crushed ores in a recipe of their own namespace, with
+     * byproducts of their own choosing. Theirs is left standing and ours stands aside for it, rather than
+     * restating it: Create Propulsion's crushed platinum already pays experience and a gold nugget.
+     */
+    private static final java.util.Map<String, List<String>> THEIR_WASHING = java.util.Map.of(
+            "platinum", List.of(Metals.PROPULSION));
 
     /** Every crushed ore above is Create's own, except TFMG's lithium. */
     private static String compatCrushed(String metal) {
@@ -897,14 +940,16 @@ public final class MetalworkRecipeProvider implements DataProvider {
      * installed, ours washes into whichever mod's nugget is.
      */
     private void washCreateCompat(Emitter emit, ForeignEmitter foreign) {
-        for (var entry : CREATE_COMPAT_WASHING.entrySet()) {
+        // Sorted, because Map.of iterates in a different order on every JVM start: the mods below become
+        // the fallback's condition list, so iterating Map.of directly rewrote these files on each datagen run.
+        for (var entry : new java.util.TreeMap<>(CREATE_COMPAT_WASHING).entrySet()) {
             String metal = entry.getKey();
             String crushed = compatCrushed(metal);
             List<Variant<String>> bys = byproducts(dustOf(metal).washed());
             List<LoadCondition> noneOfThem = new ArrayList<>();
             noneOfThem.add(CREATE);
 
-            for (var mod : entry.getValue().entrySet()) {
+            for (var mod : new java.util.TreeMap<>(entry.getValue()).entrySet()) {
                 // Create's path holds one file, so it carries the first byproduct that can load beside
                 // this mod and the rest sit in our namespace. Their conditions are exclusive, so with
                 // the mod loaded exactly one of them does.
@@ -921,11 +966,14 @@ public final class MetalworkRecipeProvider implements DataProvider {
                 }
                 noneOfThem.add(LoadCondition.modAbsent(mod.getKey()));
             }
+            List<String> theirs = THEIR_WASHING.getOrDefault(metal, List.of());
+            for (String mod : theirs) noneOfThem.add(LoadCondition.modAbsent(mod));
 
             for (Variant<Source> source : solidVariants(byName(metal))) {
                 String nugget = source.value().nugget();
                 // A source from one of Create's listed mods could never load beside "none of them".
-                if (nugget == null || entry.getValue().containsKey(nugget.split(":")[0])) continue;
+                String owner = nugget == null ? null : nugget.split(":")[0];
+                if (nugget == null || entry.getValue().containsKey(owner) || theirs.contains(owner)) continue;
                 List<LoadCondition> conditions = new ArrayList<>(noneOfThem);
                 conditions.addAll(source.conditions());
 
@@ -1327,6 +1375,36 @@ public final class MetalworkRecipeProvider implements DataProvider {
     }
 
     /**
+     * Mods that always register a metal's clean dust but have no dirty one, so they cannot own the chain:
+     * our dirty dust stays, and washing and wheel crushing give their clean dust instead of ours, whose
+     * {@code @absent} clause in ConfigDefaults names the same mods.
+     *
+     * <p>Mekanism's {@code dust_lithium} is tagged {@code c:dusts/lithium}, so melting and smelting take it
+     * through the tag with nothing here. Mythic Metals is deliberately absent: its dusts register only when
+     * its {@code enableDusts} option is on, off by default, and no mod-loaded check can see that.
+     */
+    private static final java.util.Map<String, List<String>> CLEAN_ONLY = java.util.Map.of(
+            "lithium", List.of(Metals.MEKANISM));
+
+    /** The clean dust a chain owned by {@code owner} washes and crushes into. */
+    private static List<Variant<String>> cleanVariants(Dust dust, Variant<String> owner) {
+        if (owner.value() != null) {
+            return List.of(new Variant<>(dustId(owner.value(), dust.metal(), false), List.of(), ""));
+        }
+        List<String> owners = new ArrayList<>(CLEAN_ONLY.getOrDefault(dust.metal(), List.of()));
+        owners.add(null);
+        List<String> ids = new ArrayList<>();
+        for (String mod : owners) ids.add(dustId(mod, dust.metal(), false));
+        return Variant.exclusive(ids, owners);
+    }
+
+    /** {@link #enabled} for those of {@code ids} that are this mod's; the rest need no gate. */
+    private static LoadCondition enabledOwn(String... ids) {
+        return enabled(Arrays.stream(ids).map(MetalworkRecipeProvider::ownId)
+                .filter(java.util.Objects::nonNull).toArray(String[]::new));
+    }
+
+    /**
      * @param variant appended to the end of the file name, after the owner suffix, to tell a second
      *                recipe for a metal from the first -- {@code ""} for the only one. Every emitter
      *                keys the name on the metal, so two entries sharing one would otherwise overwrite
@@ -1386,6 +1464,13 @@ public final class MetalworkRecipeProvider implements DataProvider {
             // TFMG mixes two nickel, one silicon and two steel into two magnetic alloy ingots.
             alloy("magnetic_alloy", UNIT * 4, Metal.Heat.HEATED, TFMG,
                     "180:nickel 90:silicon 180:steel"),
+            // Eternal Starlight's alloy furnace makes one golem steel from three deepsilver and two golem
+            // steel nuggets, which act as the seed: the alloy cannot be started without some already.
+            alloy("golem_steel", UNIT * 2, Metal.Heat.HEATED, Metals.ETERNAL_STARLIGHT,
+                    "270:deepsilver 20:golem_steel"),
+            // ...and one unrealium from a deepsilver, a golem steel, a malarite and a soul dew.
+            alloy("unrealium", UNIT * 2, Metal.Heat.HEATED, Metals.ETERNAL_STARLIGHT,
+                    "90:deepsilver 90:golem_steel", "#c:gems/malarite", "eternal_starlight:soul_dew"),
 
             // Alloys the mods that own the metal only ever make out of solids.
             // All The Ores blends a gold and a silver dust into two electrum.
@@ -1406,8 +1491,10 @@ public final class MetalworkRecipeProvider implements DataProvider {
             // All The Ores: three copper, one silver and four redstone make four signalum.
             alloy("signalum", UNIT * 4, Metal.Heat.HEATED, null, "135:copper 45:silver",
                     "minecraft:redstone", "minecraft:redstone"),
-            // Metallurgy alloys two netherite scrap and 120 silver into 45 necromium.
-            alloy("necromium", 90, Metal.Heat.SUPERHEATED, null, "120:silver",
+            // Metallurgy alloys two netherite scrap and 120 silver into 45 necromium. Each scrap is 90 of
+            // molten ancient scrap; the solid form is kept as an alternative to melting it first.
+            alloy("necromium", 90, Metal.Heat.SUPERHEATED, null, "120:silver 180:ancient_scrap"),
+            alloy("necromium", "_from_scrap", 90, Metal.Heat.SUPERHEATED, null, "120:silver",
                     "minecraft:netherite_scrap", "minecraft:netherite_scrap"),
             // Metallurgy alloys an andesite alloy and 60 tungsten into 150 obdurium.
             alloy("obdurium", 300, Metal.Heat.SUPERHEATED, null, "60:tungsten", "create:andesite_alloy"),
@@ -1415,11 +1502,15 @@ public final class MetalworkRecipeProvider implements DataProvider {
             alloy("void_steel", 180, Metal.Heat.SUPERHEATED, null, "90:netherite", "minecraft:ender_pearl"),
             // Big Cannons superheats a netherite scrap with four steel into eight nethersteel, or with
             // eight cast iron for the same eight. Both, since cast iron is the way in for anyone who has
-            // not got to steel yet, and both double here so the two routes stay level.
-            alloy("nethersteel", UNIT * 16, Metal.Heat.SUPERHEATED, null, "360:steel",
+            // not got to steel yet, and both double here so the two routes stay level. The scrap is 90 of
+            // molten ancient scrap, with the solid scrap kept as an alternative to melting it first.
+            alloy("nethersteel", UNIT * 16, Metal.Heat.SUPERHEATED, null, "360:steel 90:ancient_scrap"),
+            alloy("nethersteel", "_alt", UNIT * 16, Metal.Heat.SUPERHEATED, null,
+                    "720:cast_iron 90:ancient_scrap"),
+            alloy("nethersteel", "_from_scrap", UNIT * 16, Metal.Heat.SUPERHEATED, null, "360:steel",
                     "minecraft:netherite_scrap"),
-            alloy("nethersteel", "_alt", UNIT * 16, Metal.Heat.SUPERHEATED, null, "720:cast_iron",
-                    "minecraft:netherite_scrap"));
+            alloy("nethersteel", "_alt_from_scrap", UNIT * 16, Metal.Heat.SUPERHEATED, null,
+                    "720:cast_iron", "minecraft:netherite_scrap"));
 
     private static List<JsonObject> alloyIngredients(Alloy a) {
         List<JsonObject> ingredients = new ArrayList<>();
@@ -2034,6 +2125,357 @@ public final class MetalworkRecipeProvider implements DataProvider {
         blasting.addProperty("processing_time", 5);
         blasting.add("results", array(fluidResult(TFMG_SILICON, 40 * UNIT / TFMG_UNIT)));
         foreign.accept(TFMG, "industrial_blasting/silicon", blasting);
+    }
+
+    /**
+     * Eternal Starlight's two forms that melt without a conventional tag of the metal's own name.
+     * Oxidized golem steel is the same metal weathered -- ES smelts it straight back -- so it melts at
+     * the plain forms' rates. Thermal springstone is a stone ES smelts into one ingot, and its ingot is
+     * all the mod ever makes of it, so the stone melts at an ingot's worth.
+     */
+    private void eternalStarlightMelts(Emitter emit) {
+        Metal golem = byName("golem_steel");
+        for (Form form : List.of(FORMS.get(0), FORMS.get(1), FORMS.get(2))) {
+            String tag = form.tagPrefix() + "oxidized_golem_steel";
+            for (Variant<String> fluid : fluidVariants(golem)) {
+                List<LoadCondition> conditions = base(golem);
+                conditions.add(hasItems(tag));
+                conditions.addAll(fluid.conditions());
+
+                JsonObject json = recipe("create:mixing", conditions);
+                json.add("ingredients", array(tagIngredient(tag)));
+                json.add("results", array(fluidResult(fluid.value(), form.amount())));
+                json.addProperty("heat_requirement", golem.heat().json);
+                emit.accept("mixing/melting",
+                        "molten_golem_steel_from_oxidized_" + form.suffix() + fluid.suffix(), json);
+            }
+        }
+
+        Metal springstone = byName("thermal_springstone");
+        for (Variant<String> fluid : fluidVariants(springstone)) {
+            List<LoadCondition> conditions = base(springstone);
+            conditions.add(LoadCondition.modLoaded(Metals.ETERNAL_STARLIGHT));
+            conditions.addAll(fluid.conditions());
+
+            JsonObject json = recipe("create:mixing", conditions);
+            json.add("ingredients", array(itemIngredient("eternal_starlight:thermal_springstone")));
+            json.add("results", array(fluidResult(fluid.value(), UNIT)));
+            json.addProperty("heat_requirement", springstone.heat().json);
+            emit.accept("mixing/melting", "molten_thermal_springstone_from_stone" + fluid.suffix(), json);
+        }
+    }
+
+    /**
+     * Oreganized's two Create recipes for its molten lead, which is the molten lead wherever Oreganized
+     * is installed. It valued a lead block at 1000 mB, and with that fluid in c:molten_lead beside this
+     * mod's 90 mB casts, melting a block and casting it back paid eleven ingots for nine.
+     *
+     * <p>Its melt took a lead block or a raw lead block. The lead block already melts at BLOCK through
+     * molten_lead_from_block, so the restatement keeps only the raw block, at the same BLOCK nine raw ores
+     * melt to. Its cast of a whole block is switched off rather than restated: a basin of molten lead would
+     * match it and the ingot cast both, and which ran would come down to recipe order. Both only replace
+     * Oreganized's because neoforge.mods.toml orders this mod after it.
+     */
+    private void oreganizedLead(ForeignEmitter foreign) {
+        JsonObject melt = recipe("create:mixing", List.of(CREATE, LoadCondition.modLoaded(Metals.OREGANIZED)));
+        melt.addProperty("heat_requirement", "heated");
+        melt.add("ingredients", array(tagIngredient("c:storage_blocks/raw_lead")));
+        melt.add("results", array(fluidResult(Metal.fluidOf(Metals.OREGANIZED, "lead"), BLOCK)));
+        foreign.accept(Metals.OREGANIZED, "mixing/molten_lead", melt);
+
+        foreign.accept(Metals.OREGANIZED, "compacting/molten_lead",
+                switchedOff(Metals.OREGANIZED, "create:compacting"));
+    }
+
+    /**
+     * Create Propulsion crushes its two platinum ores and its raw platinum block in recipes of its own.
+     * Create's crushing/platinum_ore and crushing/raw_platinum_block already read c:ores/platinum and
+     * c:storage_blocks/raw_platinum, which Propulsion fills with exactly those blocks, so each block had
+     * two crushing recipes and the wheels picked one by recipe order. Create's stand; these are switched
+     * off. Propulsion's crushed-platinum washing is left alone -- see THEIR_WASHING.
+     */
+    private void propulsionCrushing(ForeignEmitter foreign) {
+        for (String name : List.of("platinum_ore", "deepslate_platinum_ore", "raw_platinum_block")) {
+            foreign.accept(Metals.PROPULSION, "crushing/" + name, switchedOff(Metals.PROPULSION, "create:crushing"));
+        }
+    }
+
+    /**
+     * Create 6.0.10 still ships compat for the silver Galosphere had before 1.5 replaced it with
+     * palladium: crushed silver washed into galosphere:silver_nugget and smelted into
+     * galosphere:silver_ingot, neither of which exists. All three fail to parse beside Galosphere. Worse,
+     * the washing one sat in CREATE_COMPAT_WASHING, whose modAbsent(galosphere) then switched off every
+     * fallback wash -- with Galosphere installed, crushed silver could not be washed at all. They are
+     * replaced in place with files that never load.
+     */
+    private void galosphereSilver(ForeignEmitter foreign) {
+        foreign.accept("create", "splashing/galosphere/crushed_raw_silver",
+                switchedOff(Metals.GALOSPHERE, "create:splashing"));
+        foreign.accept("create", "smelting/silver_ingot_compat_galosphere",
+                switchedOff(Metals.GALOSPHERE, "minecraft:smelting"));
+        foreign.accept("create", "blasting/silver_ingot_compat_galosphere",
+                switchedOff(Metals.GALOSPHERE, "minecraft:blasting"));
+    }
+
+    private static final String ES_ALLOY = "eternal_starlight:alloy";
+    private static final String SALTPETER = "eternal_starlight:saltpeter_powder";
+    private static final String STARCORE = "eternal_starlight:starcore";
+    private static final String DIMSLAG = "eternal_starlight:dimslag";
+
+    /** Every one of Eternal Starlight's own alloy recipes takes 400 ticks. */
+    private static final int FURNACE_TIME = 400;
+
+    /**
+     * Eternal Starlight's two ore-refining shapes. Iron and deepsilver are BASE: one ore and saltpeter
+     * make two ingots, two raw make three. Gold and copper are PRECIOUS: they also spend a starcore, and
+     * two ores make three ingots, three raw make four. Each also throws off two rolls of up to
+     * {@code slag} dimslag, as ES's own do.
+     */
+    private enum Tier {
+        BASE(1, 2, 2, 3, false, 2),
+        PRECIOUS(2, 3, 3, 4, true, 3);
+
+        final int ores, fromOres, raws, fromRaws, slag;
+        final boolean starcore;
+
+        Tier(int ores, int fromOres, int raws, int fromRaws, boolean starcore, int slag) {
+            this.ores = ores;
+            this.fromOres = fromOres;
+            this.raws = raws;
+            this.fromRaws = fromRaws;
+            this.starcore = starcore;
+            this.slag = slag;
+        }
+    }
+
+    /**
+     * Which shape each mined metal refines in. The rule: everyday industrial metals are BASE, as iron is;
+     * precious metals and every fantasy ore are PRECIOUS, as gold is. Iron, gold, copper and deepsilver
+     * are absent because ES refines them itself. Amaramber is absent because ES already pays two ingots
+     * for one raw amaramber and a deepslate in a crafting grid, which either shape would undercut.
+     *
+     * <p>Every recipe is gated on its tag having members, so a metal whose ores carry no c:ores tag -- the
+     * Mythic Metals set, which tags its ores under its own namespace -- simply has no ore recipe.
+     */
+    private static final java.util.Map<String, Tier> FURNACE_TIERS = java.util.Map.ofEntries(
+            java.util.Map.entry("aluminum", Tier.BASE),
+            java.util.Map.entry("lead", Tier.BASE),
+            java.util.Map.entry("lithium", Tier.BASE),
+            java.util.Map.entry("manganese", Tier.BASE),
+            java.util.Map.entry("nickel", Tier.BASE),
+            java.util.Map.entry("osmium", Tier.BASE),
+            java.util.Map.entry("tin", Tier.BASE),
+            java.util.Map.entry("titanium", Tier.BASE),
+            java.util.Map.entry("tungsten", Tier.BASE),
+            java.util.Map.entry("uranium", Tier.BASE),
+            java.util.Map.entry("zinc", Tier.BASE),
+            java.util.Map.entry("aethersent", Tier.BASE),
+            java.util.Map.entry("iridium", Tier.PRECIOUS),
+            java.util.Map.entry("palladium", Tier.PRECIOUS),
+            java.util.Map.entry("platinum", Tier.PRECIOUS),
+            java.util.Map.entry("silver", Tier.PRECIOUS),
+            java.util.Map.entry("adamantite", Tier.PRECIOUS),
+            java.util.Map.entry("aquarium", Tier.PRECIOUS),
+            java.util.Map.entry("banglum", Tier.PRECIOUS),
+            java.util.Map.entry("carmot", Tier.PRECIOUS),
+            java.util.Map.entry("cincinnasite", Tier.PRECIOUS),
+            java.util.Map.entry("kyber", Tier.PRECIOUS),
+            java.util.Map.entry("midas_gold", Tier.PRECIOUS),
+            java.util.Map.entry("mythril", Tier.PRECIOUS),
+            java.util.Map.entry("orichalcum", Tier.PRECIOUS),
+            java.util.Map.entry("prometheum", Tier.PRECIOUS),
+            java.util.Map.entry("quadrillum", Tier.PRECIOUS),
+            java.util.Map.entry("runite", Tier.PRECIOUS),
+            java.util.Map.entry("stormyx", Tier.PRECIOUS),
+            java.util.Map.entry("thallasium", Tier.PRECIOUS),
+            java.util.Map.entry("shadoline", Tier.PRECIOUS));
+
+    /**
+     * An alloy in Eternal Starlight's furnace, at the ratio of the mod that owns it rather than the
+     * doubled figure ALLOYS pays: doubling stays the Create mixer's reason to exist. A "#" input is a tag.
+     * The furnace is a three-by-three shapeless grid, one item per slot, so nine inputs at most.
+     */
+    private record FurnaceAlloy(String name, String metal, int amount, String requires, List<String> inputs) {}
+
+    private static FurnaceAlloy furnaceAlloy(String metal, int amount, String requires, String... inputs) {
+        return new FurnaceAlloy(metal, metal, amount, requires, List.of(inputs));
+    }
+
+    /** {@code count} copies of one input, then any {@code rest}. */
+    private static String[] inputs(int count, String input, String... rest) {
+        List<String> all = new ArrayList<>(java.util.Collections.nCopies(count, input));
+        all.addAll(Arrays.asList(rest));
+        return all.toArray(String[]::new);
+    }
+
+    /**
+     * Left out: cast iron, whose iron and coal are steel's inputs too, so one grid would match both;
+     * Eternal Starlight's own golem steel, unrealium and netherite; and the fluid-only alloys -- kyrmot,
+     * mythantite, orichadium, necromium, void steel -- with no ingot to put in the output slot. Hallowed,
+     * metallurgium and celestium take the ingots their owner's own recipes do, not the intermediates.
+     */
+    private static final List<FurnaceAlloy> FURNACE_ALLOYS = List.of(
+            // Ironworks and Metallurgy: three copper and a tin make four bronze.
+            furnaceAlloy("bronze", 4, null, inputs(3, "#c:ingots/copper", "#c:ingots/tin")),
+            // Create mixes a copper and a zinc into two brass.
+            furnaceAlloy("brass", 2, null, "#c:ingots/copper", "#c:ingots/zinc"),
+            // All The Ores blends a gold and a silver dust into two electrum.
+            furnaceAlloy("electrum", 2, null, "#c:ingots/gold", "#c:ingots/silver"),
+            // All The Ores: a copper and a nickel make two constantan.
+            furnaceAlloy("constantan", 2, null, "#c:ingots/copper", "#c:ingots/nickel"),
+            // All The Ores: two iron and a nickel make three invar.
+            furnaceAlloy("invar", 3, null, inputs(2, "#c:ingots/iron", "#c:ingots/nickel")),
+            // All The Ores: three lead, a platinum and two ender pearls make four enderium.
+            furnaceAlloy("enderium", 4, null, inputs(3, "#c:ingots/lead",
+                    "#c:ingots/platinum", "minecraft:ender_pearl", "minecraft:ender_pearl")),
+            // All The Ores: three tin, a silver and four glowstone dust make four lumium. Whole here, where
+            // ALLOYS states it at half a batch for Metallurgy's three-item limit: the grid takes eight.
+            furnaceAlloy("lumium", 4, null, inputs(3, "#c:ingots/tin", "#c:ingots/silver",
+                    "minecraft:glowstone_dust", "minecraft:glowstone_dust",
+                    "minecraft:glowstone_dust", "minecraft:glowstone_dust")),
+            // All The Ores: three copper, a silver and four redstone make four signalum.
+            furnaceAlloy("signalum", 4, null, inputs(3, "#c:ingots/copper", "#c:ingots/silver",
+                    "minecraft:redstone", "minecraft:redstone", "minecraft:redstone", "minecraft:redstone")),
+            // This mod's own converter, an iron and a coal, at the one-to-one it pays before doubling.
+            furnaceAlloy("steel", 1, null, "#c:ingots/iron", "#minecraft:coals"),
+            // BetterEnd alloys a thallasium and a netherite into two aeternium.
+            furnaceAlloy("aeternium", 2, Metals.BETTER_END, "#c:ingots/thallasium", "#c:ingots/netherite"),
+            // BetterEnd: an iron and an ender dust make one terminite.
+            furnaceAlloy("terminite", 1, Metals.BETTER_END, "#c:ingots/iron", "betterend:ender_dust"),
+            // Mythic Metals: a quadrillum and a manganese make two durasteel.
+            furnaceAlloy("durasteel", 2, Metals.MYTHIC_METALS, "#c:ingots/quadrillum", "#c:ingots/manganese"),
+            // Mythic Metals: a starrite and a platinum make one star platinum.
+            furnaceAlloy("star_platinum", 1, Metals.MYTHIC_METALS, "#c:ingots/starrite", "#c:ingots/platinum"),
+            // Mythic Metals: an adamantite, a mythril and an orichalcum make one hallowed.
+            furnaceAlloy("hallowed", 1, Metals.MYTHIC_METALS,
+                    "#c:ingots/adamantite", "#c:ingots/mythril", "#c:ingots/orichalcum"),
+            // Mythic Metals: a hallowed, a palladium and an unobtainium make one metallurgium.
+            furnaceAlloy("metallurgium", 1, Metals.MYTHIC_METALS,
+                    "#c:ingots/hallowed", "#c:ingots/palladium", "#c:ingots/unobtainium"),
+            // Mythic Metals: a star platinum, a kyber, a carmot and an unobtainium make one celestium.
+            furnaceAlloy("celestium", 1, Metals.MYTHIC_METALS, "#c:ingots/star_platinum", "#c:ingots/kyber",
+                    "#c:ingots/carmot", "#c:ingots/unobtainium"),
+            // Metallurgy alloys an andesite alloy and 60 tungsten into 150 obdurium; three andesite alloy
+            // and two tungsten is the smallest batch that comes out in whole ingots.
+            furnaceAlloy("obdurium", 5, Metals.METALLURGY, inputs(3, "create:andesite_alloy",
+                    "#c:ingots/tungsten", "#c:ingots/tungsten")),
+            // Big Cannons: a netherite scrap with four steel, or with eight cast iron, makes eight nethersteel.
+            furnaceAlloy("nethersteel", 8, Metals.BIG_CANNONS,
+                    inputs(4, "#c:ingots/steel", "minecraft:netherite_scrap")),
+            new FurnaceAlloy("nethersteel_alt", "nethersteel", 8, Metals.BIG_CANNONS,
+                    List.of(inputs(8, "#c:ingots/cast_iron", "minecraft:netherite_scrap"))),
+            // TFMG mixes two nickel, a silicon and two steel into two magnetic alloy.
+            furnaceAlloy("magnetic_alloy", 2, TFMG, "#c:ingots/nickel", "#c:ingots/nickel",
+                    "#c:ingots/silicon", "#c:ingots/steel", "#c:ingots/steel"));
+
+    /**
+     * Cross-compatibility with Eternal Starlight's alloy furnace: every supported metal's ores, raw ores
+     * and crushed ores refine in it, and every alloy with an ingot can be made in it.
+     *
+     * <p>Crushed ores pay two ingots, as melting one pays CRUSHED_AMOUNT, so the furnace keeps the order
+     * the rest of the mod does: crushing first is worth more than refining raw. That includes iron, gold
+     * and copper, which ES itself only refines from ore and raw.
+     */
+    private void alloyFurnace(Emitter emit) {
+        for (var entry : FURNACE_TIERS.entrySet()) {
+            String metal = entry.getKey();
+            Tier tier = entry.getValue();
+            String[] extras = tier.starcore ? new String[] {STARCORE, SALTPETER} : new String[] {SALTPETER};
+
+            furnace(emit, metal + "_from_ores", metal, tier.fromOres, tier.slag, 2, null,
+                    inputs(tier.ores, "#c:ores/" + metal, extras));
+            furnace(emit, metal + "_from_raw_materials", metal, tier.fromRaws, tier.slag, 2, null,
+                    inputs(tier.raws, "#c:raw_materials/" + metal, extras));
+        }
+
+        // Every mined metal: the tiered ones, the four ES refines itself, and amaramber, whose crushed
+        // form pays the same two ingots ES's own crafting recipe does for a raw one.
+        java.util.Set<String> mined = new java.util.TreeSet<>(FURNACE_TIERS.keySet());
+        mined.addAll(List.of("iron", "gold", "copper", "deepsilver", "amaramber"));
+        for (String metal : mined) {
+            furnace(emit, metal + "_from_crushed_raw_materials", metal, CRUSHED_AMOUNT / UNIT,
+                    1, 1, null, "#c:crushed_raw_materials/" + metal, SALTPETER);
+        }
+
+        for (FurnaceAlloy alloy : FURNACE_ALLOYS) {
+            furnace(emit, alloy.name(), alloy.metal(), alloy.amount(), 0, 0, alloy.requires(),
+                    alloy.inputs().toArray(String[]::new));
+        }
+    }
+
+    /**
+     * One alloy furnace recipe per installed owner of the metal's ingot, gated on every tag it reads
+     * having members: an empty tag there would load as a recipe no grid can ever match.
+     */
+    private void furnace(Emitter emit, String name, String metal, int amount, int slag, int slagRolls,
+                         String requires, String... inputs) {
+        List<JsonObject> ingredients = new ArrayList<>();
+        List<LoadCondition> gates = new ArrayList<>();
+        gates.add(LoadCondition.modLoaded(Metals.ETERNAL_STARLIGHT));
+        if (requires != null) gates.add(LoadCondition.modLoaded(requires));
+        java.util.Set<String> gated = new java.util.HashSet<>();
+        for (String input : inputs) {
+            if (input.startsWith("#")) {
+                String tag = input.substring(1);
+                ingredients.add(tagIngredient(tag));
+                if (gated.add(tag)) gates.add(hasItems(tag));
+            } else {
+                ingredients.add(itemIngredient(input));
+            }
+        }
+
+        for (Variant<Source> source : furnaceIngots(metal)) {
+            String ingot = source.value().ingot();
+            if (ingot == null) continue;
+
+            List<LoadCondition> conditions = new ArrayList<>(gates);
+            conditions.addAll(source.conditions());
+
+            JsonObject json = recipe(ES_ALLOY, conditions);
+            json.addProperty("burn_time", FURNACE_TIME);
+            json.add("ingredients", array(ingredients));
+            List<JsonObject> results = new ArrayList<>();
+            results.add(furnaceResult(ingot, amount));
+            for (int i = 0; i < slagRolls; i++) results.add(furnaceSlag(slag));
+            json.add("results", array(results));
+            emit.accept("eternal_starlight/alloy", name + source.suffix(), json);
+        }
+    }
+
+    /** The ingot a metal's furnace recipes make: its Sources, or for the three FOREIGN_CASTS, that ingot. */
+    private static List<Variant<Source>> furnaceIngots(String name) {
+        List<Variant<Source>> variants = solidVariants(byName(name));
+        if (!variants.isEmpty()) return variants;
+        for (ForeignCast cast : FOREIGN_CASTS) {
+            if (!cast.metal().equals(name)) continue;
+            Source source = Source.from(cast.mod(), cast.ingot(), null, null);
+            return Variant.exclusive(List.of(source), List.of(cast.mod()));
+        }
+        return List.of();
+    }
+
+    /** ES's result shape: an amount beside a nested item stack, not Create's flat id and count. */
+    private static JsonObject furnaceResult(String item, int amount) {
+        JsonObject stack = new JsonObject();
+        stack.addProperty("id", item);
+        JsonObject json = new JsonObject();
+        json.addProperty("amount", amount);
+        json.add("item", stack);
+        return json;
+    }
+
+    /** A roll of zero to {@code max} dimslag, the way every one of ES's own ore recipes states it. */
+    private static JsonObject furnaceSlag(int max) {
+        JsonObject amount = new JsonObject();
+        amount.addProperty("type", "minecraft:uniform");
+        amount.addProperty("max_inclusive", max);
+        amount.addProperty("min_inclusive", 0);
+        JsonObject stack = new JsonObject();
+        stack.addProperty("id", DIMSLAG);
+        JsonObject json = new JsonObject();
+        json.add("amount", amount);
+        json.add("item", stack);
+        return json;
     }
 
     private static List<Variant<String>> fluidVariants(Metal metal) {

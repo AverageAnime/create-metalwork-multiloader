@@ -1,11 +1,13 @@
 package dev.averageanime.createmetalwork.config;
 
 import dev.averageanime.createmetalwork.CreateMetalworkCommon;
+import dev.averageanime.createmetalwork.lib.config.EntryRenames;
 import dev.averageanime.createmetalwork.lib.config.RegistryCondition;
 import dev.averageanime.createmetalwork.lib.config.TomlListReader;
 import dev.averageanime.createmetalwork.platform.Services;
 
 import java.util.List;
+import java.util.Map;
 
 public final class ConfigBootstrap {
 
@@ -21,10 +23,17 @@ public final class ConfigBootstrap {
     private ConfigBootstrap() {}
 
     public static RegistryCondition.Resolved read(String key, List<String> defaults) {
+        return read(key, defaults, Map.of());
+    }
+
+    /** @param renames old name to new, applied to the stored list before it inherits the defaults' clauses */
+    public static RegistryCondition.Resolved read(String key, List<String> defaults,
+                                                  Map<String, String> renames) {
         if (Services.PLATFORM.isRunningDataGen()) return new RegistryCondition.Resolved(defaults, 0);
+        List<String> stored = EntryRenames.apply(reader().read(key, defaults), renames,
+                ConfigBootstrap::idOf, CreateMetalworkCommon.LOGGER);
         return RegistryCondition.resolve(
-                RegistryCondition.inherit(reader().read(key, defaults), defaults,
-                        ConfigBootstrap::idOf, CreateMetalworkCommon.LOGGER),
+                RegistryCondition.inherit(stored, defaults, ConfigBootstrap::idOf, CreateMetalworkCommon.LOGGER),
                 ConfigBootstrap::idOf, Services.PLATFORM, "", CreateMetalworkCommon.LOGGER);
     }
 

@@ -12,6 +12,13 @@
       }
     },
     {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
+        "modid": "mekanism"
+      }
+    },
+    {
       "type": "createmetalwork:enabled",
       "ids": [
         "lithium_dust",
@@ -33,6 +40,15 @@
       "values": [
         "c:dirty_dusts/lithium"
       ]
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
+          "mekanism"
+        ]
+      }
     },
     {
       "condition": "createmetalwork:enabled",

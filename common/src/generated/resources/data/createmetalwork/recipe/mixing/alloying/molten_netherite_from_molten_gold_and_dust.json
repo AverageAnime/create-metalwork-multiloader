@@ -8,7 +8,7 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:tag_empty",
-        "tag": "c:dusts/netherite_scrap"
+        "tag": "c:dusts/ancient_scrap"
       }
     },
     {
@@ -42,7 +42,7 @@
       "condition": "fabric:tags_populated",
       "registry": "minecraft:item",
       "values": [
-        "c:dusts/netherite_scrap"
+        "c:dusts/ancient_scrap"
       ]
     },
     {
@@ -76,16 +76,16 @@
       "tag": "c:molten_gold"
     },
     {
-      "tag": "c:dusts/netherite_scrap"
+      "tag": "c:dusts/ancient_scrap"
     },
     {
-      "tag": "c:dusts/netherite_scrap"
+      "tag": "c:dusts/ancient_scrap"
     },
     {
-      "tag": "c:dusts/netherite_scrap"
+      "tag": "c:dusts/ancient_scrap"
     },
     {
-      "tag": "c:dusts/netherite_scrap"
+      "tag": "c:dusts/ancient_scrap"
     }
   ],
   "results": [

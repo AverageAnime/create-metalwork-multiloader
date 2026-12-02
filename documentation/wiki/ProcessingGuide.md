@@ -1,16 +1,16 @@
-### ***3.1.0***
+### ***3.2.0***
 
 ---
 
 ### Processing
 
-| Mod                           | Routes                                                              |
-|-------------------------------|---------------------------------------------------------------------|
-| Create                        | Melting, casting, pressing, crushing to dust, milling, fan washing  |
-| Create: Metallurgy            | Melting, bulk melting, alloying, casting in basin, casting in table |
-| Create: Big Cannons           | Melting                                                             |
+| Mod                           | Routes                                                                                                         |
+|-------------------------------|----------------------------------------------------------------------------------------------------------------|
+| Create                        | Melting, casting, pressing, crushing to dust, milling, fan washing                                             |
+| Create: Metallurgy            | Melting, bulk melting, alloying, casting in basin, casting in table                                            |
+| Create: Big Cannons           | Melting                                                                                                        |
 | Create: The Factory Must Grow | Industrial blasting, vat smelting + alloying, arc furnace, electrolysis, acid leaching, slag recovery, casting |
-| Create: Simple Ore Doubling   | Ore doubling, for every supported metal                             |
+| Create: Simple Ore Doubling   | Ore doubling, for every supported metal                                                                        |
 
 Everything below is per **crushed ore**, and Create's wheels give exactly one of those per raw ore,
 with a 75% chance of an experience nugget. The columns are how that crushed item was obtained; the
@@ -90,6 +90,17 @@ makes molten iron like any other ore, not steel, so iron works the same with or 
 > Note: one basin per step. A heated basin holding both a crushed ore and 90 mB of the metal matches
 > the press and the cast at once, and Create picks one.
 
+#### Eternal Starlight's alloy furnace
+
+With Eternal Starlight installed, its alloy furnace refines every supported metal the way it refines
+its own, each with a saltpeter powder and some dimslag back:
+
+| Input       | Base metals  | Other                     |
+|-------------|--------------|---------------------------|
+| Ore         | 1 → 2 ingots | 2 & a starcore → 3 ingots |
+| Raw ore     | 2 → 3 ingots | 3 & a starcore → 4 ingots |
+| Crushed ore | 1 → 2 ingots | 1 → 2 ingots              |
+
 ---
 
 ### Byproducts
@@ -112,26 +123,29 @@ little more, 3.5 per nine. Experience shown below is in addition to the 0.75 exp
 | Dirty dust, electrolysis or leached | none                                                    | none       |
 | Washed in a fan                     | 9 nuggets and one byproduct roll                        | none       |
 
-| Byproduct         | Metals                                             |
-|-------------------|----------------------------------------------------|
-| Redstone          | iron, tin                                          |
-| Quartz            | gold, cincinnasite, midas gold, palladium, stormyx |
-| Flint             | carmot, mythril, prometheum, quadrillum, runite    |
-| Amethyst shard    | kyber, starrite                                    |
-| Prismarine shard  | aquarium                                           |
-| Ender dust        | thallasium                                         |
-| Clay              | copper, andesite                                   |
-| Gunpowder         | zinc, lithium, banglum                             |
-| Iron nugget       | aluminum, manganese                                |
-| Two iron nuggets  | titanium                                           |
-| Copper nugget     | nickel, orichalcum                                 |
-| Lead nugget       | silver, uranium                                    |
-| Osmium nugget     | platinum, iridium                                  |
-| Iridium nugget    | osmium                                             |
-| Two zinc nuggets  | lead                                               |
-| Gold nugget       | tungsten                                           |
-| Two gold nuggets  | netherite scrap                                    |
-| Powdered obsidian | adamantite                                         |
+| Byproduct         | Metals                                                     |
+|-------------------|------------------------------------------------------------|
+| Redstone          | iron, tin                                                  |
+| Quartz            | gold, cincinnasite, midas gold, palladium, stormyx         |
+| Flint             | carmot, mythril, prometheum, quadrillum, runite, amaramber |
+| Amethyst shard    | kyber, starrite                                            |
+| Prismarine shard  | aquarium                                                   |
+| Ender dust        | thallasium                                                 |
+| Clay              | copper, andesite                                           |
+| Gunpowder         | zinc, lithium, banglum                                     |
+| Iron nugget       | aluminum, manganese                                        |
+| Two iron nuggets  | titanium                                                   |
+| Copper nugget     | nickel, orichalcum                                         |
+| Lead nugget       | silver, uranium                                            |
+| Osmium nugget     | platinum, iridium                                          |
+| Iridium nugget    | osmium                                                     |
+| Two zinc nuggets  | lead                                                       |
+| Gold nugget       | tungsten                                                   |
+| Two gold nuggets  | ancient scrap                                              |
+| Powdered obsidian | adamantite                                                 |
+| Saltpeter powder  | deepsilver                                                 |
+| Glowstone dust    | aethersent                                                 |
+| Nebulite shards   | shadoline                                                  |
 
 A lead, osmium or iridium nugget comes from whichever mod supplies that metal, and is clay where
 none is installed. Quartz is kept for the ores that spawn in the Nether; the rest follow where they

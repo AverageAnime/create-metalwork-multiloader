@@ -1,3 +1,56 @@
+### ***3.2.0***
+
+---
+
+## Ancient Scrap
+
+* New molten ancient scrap, with melting & every supported machine's recipes, as for any other metal. Netherite scrap is its raw form.
+  * 90mB from a netherite scrap or a dust, 180mB from a crushed ancient scrap.
+  * It is never cast: a crushed ancient scrap melts to twice a scrap, so casting back into scrap would pay two for one.
+* New alloy mixing recipe: 360mB molten gold & 360mB molten ancient scrap into 180mB molten netherite.
+  * 360mB molten gold & four crushed ancient scrap or four ancient scrap dusts still make 180mB.
+* Nethersteel & necromium can now take 90mB molten ancient scrap for each netherite scrap. The netherite scrap recipes remain.
+  * 360mB molten steel & 90mB molten ancient scrap, or 720mB molten cast iron & 90mB, into 1440mB molten nethersteel.
+  * 120mB molten silver & 180mB molten ancient scrap into 90mB molten necromium.
+
+## Eternal Starlight - Compatibility
+
+* New molten deepsilver, aethersent, amaramber, golem steel, unrealium & thermal springstone, with melting, casting & every supported machine's recipes, as for any other metal.
+* New crushed ores, dirty dusts & dusts for deepsilver, aethersent & amaramber, with the full crushing, milling, washing & Create: Simple Ore Doubling chain.
+  * Washing byproducts: `deepsilver` → saltpeter powder, `aethersent` → glowstone dust, `amaramber` → flint.
+* New alloy mixing recipes at twice the alloy furnace's ratio:
+  * 270mB molten deepsilver & 20mB molten golem steel into 180mB molten golem steel.
+  * 90mB molten deepsilver, 90mB molten golem steel, a malarite & a soul dew into 180mB molten unrealium.
+* Thermal springstone, the stone, melts into 90mB, as it smelts into one ingot.
+
+### Eternal Starlight - Alloy Furnace
+
+* Every supported metal's ores & raw ores now refine in the alloy furnace, in Eternal Starlight's own two shapes. Each also gives 2 (base) or 3 (precious) dimslag, as its own recipes do.
+  * Base metals: 1 ore & a saltpeter powder → 2 ingots; 2 raw → 3. Aluminum, lead, lithium, manganese, nickel, osmium, tin, titanium, tungsten, uranium, zinc & aethersent.
+  * Other: 2 ores, a starcore & a saltpeter powder → 3 ingots; 3 raw → 4. Silver, platinum, palladium, iridium & the Mythic Metals, BetterEnd, BetterNether & Enderscape ores.
+* Every crushed ore refines too, Eternal Starlight's own iron, gold, copper & deepsilver included: 1 crushed & a saltpeter powder → 2 ingots, the same as melting it.
+* Every alloy with an ingot can now be made in the alloy furnace from ingots, at the ratio of the mod it belongs to.
+
+## Oreganized - Compatibility
+
+* Silver, lead & electrum are now cast into where no earlier mod supplies them.
+
+## Galosphere - Compatibility
+
+* Palladium recipes now give Galosphere's palladium where Mythic Metals is absent: casting, heated compacting a crushed ore, smelting a dust, and the 9 nuggets from washing crushed palladium.
+
+## Create Propulsion - Compatibility
+
+* Platinum recipes now give Create Propulsion's platinum where neither AllTheOres nor Mythic Metals is installed: casting, heated compacting a crushed ore & smelting a dust.
+
+## Enderscape - Compatibility
+
+* New molten shadoline, with melting, casting & every supported machine's recipes, as for any other metal.
+* New crushed raw shadoline, dirty shadoline dust & shadoline dust, with the full crushing, milling, washing & Create: Simple Ore Doubling chain.
+  * Washing byproduct: `shadoline` → nebulite shards.
+
+---
+
 ### ***3.1.0***
 
 ---

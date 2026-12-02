@@ -35,10 +35,9 @@
       "tag": "c:molten_silver"
     },
     {
-      "item": "minecraft:netherite_scrap"
-    },
-    {
-      "item": "minecraft:netherite_scrap"
+      "type": "neoforge:tag",
+      "amount": 180,
+      "tag": "c:molten_ancient_scrap"
     }
   ],
   "machines": [

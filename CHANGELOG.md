@@ -1,3 +1,17 @@
+### *** 3.2.0 ***
+![metalworknewprev320](https://github.com/user-attachments/assets/bbea7ad7-a0c8-432e-bc2c-8b7c53d967b4)
+
+#### Changes:
+* New compatibility with Create Propulsion, Enderscape, Eternal Starlight, Galosphere, and Oreganized. [(#6)](https://github.com/AverageAnime/create-metalwork-multiloader/issues/6)
+* Crushed netherite scrap & netherite scrap dusts are now crushed ancient scrap & ancient scrap dusts. Existing items and config entries should carry over automatically.
+* Various item & fluid texture updates to better match associated ores and ingots.
+* Various recipe chains have been updated. See the full list of changes [here](https://github.com/AverageAnime/create-metalwork-multiloader/wiki/Recipe-Changelog).
+
+#### Fixes:
+* Lithium dust no longer registers alongside Mekanism's. Dirty lithium dust now washes, and crushed lithium now crushes, into Mekanism's lithium dust when it is installed.
+
+> **Existing configs will not pick up the new compatibility, molten ancient scrap or the Mekanism lithium dust fix.** Remove/regenerate the `fluid` and `item` lists from `createmetalwork-common.toml` to get the new entries.
+
 ### *** 3.1.0 ***
 
 #### Changes:

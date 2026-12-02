@@ -23,6 +23,14 @@
     {
       "id": "alltheores:molten_lead",
       "required": false
+    },
+    {
+      "id": "oreganized:flowing_molten_lead",
+      "required": false
+    },
+    {
+      "id": "oreganized:molten_lead",
+      "required": false
     }
   ]
 }

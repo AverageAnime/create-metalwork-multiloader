@@ -1,0 +1,61 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "eternal_starlight"
+    },
+    {
+      "type": "createmetalwork:enabled",
+      "id": "molten_unrealium"
+    }
+  ],
+  "type": "createmetallurgy:alloying",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "createmetallurgy"
+      ]
+    },
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "eternal_starlight"
+      ]
+    },
+    {
+      "condition": "createmetalwork:enabled",
+      "id": "molten_unrealium"
+    }
+  ],
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "type": "neoforge:tag",
+      "amount": 90,
+      "tag": "c:molten_deepsilver"
+    },
+    {
+      "type": "neoforge:tag",
+      "amount": 90,
+      "tag": "c:molten_golem_steel"
+    },
+    {
+      "tag": "c:gems/malarite"
+    },
+    {
+      "item": "eternal_starlight:soul_dew"
+    }
+  ],
+  "processing_time": 100,
+  "results": [
+    {
+      "amount": 180,
+      "id": "createmetalwork:molten_unrealium"
+    }
+  ]
+}

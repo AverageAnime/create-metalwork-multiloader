@@ -8,6 +8,13 @@
       "type": "neoforge:not",
       "value": {
         "type": "neoforge:mod_loaded",
+        "modid": "immersiveengineering"
+      }
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:mod_loaded",
         "modid": "mekanism"
       }
     },
@@ -16,13 +23,6 @@
       "value": {
         "type": "neoforge:mod_loaded",
         "modid": "oreganized"
-      }
-    },
-    {
-      "type": "neoforge:not",
-      "value": {
-        "type": "neoforge:mod_loaded",
-        "modid": "immersiveengineering"
       }
     },
     {
@@ -64,6 +64,15 @@
       "value": {
         "condition": "fabric:all_mods_loaded",
         "values": [
+          "immersiveengineering"
+        ]
+      }
+    },
+    {
+      "condition": "fabric:not",
+      "value": {
+        "condition": "fabric:all_mods_loaded",
+        "values": [
           "mekanism"
         ]
       }
@@ -74,15 +83,6 @@
         "condition": "fabric:all_mods_loaded",
         "values": [
           "oreganized"
-        ]
-      }
-    },
-    {
-      "condition": "fabric:not",
-      "value": {
-        "condition": "fabric:all_mods_loaded",
-        "values": [
-          "immersiveengineering"
         ]
       }
     },

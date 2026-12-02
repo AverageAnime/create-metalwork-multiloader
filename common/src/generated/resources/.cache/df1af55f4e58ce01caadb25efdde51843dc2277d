@@ -1,7 +1,10 @@
-// 1.21.1	2026-11-18T18:49:47.6626619	Create: Metalwork item tags
+// 1.21.1	2026-11-28T12:27:15.3106399	Create: Metalwork item tags
 a02e2bd601297d78eac07b7955506db239d69e8c data/c/tags/item/buckets/molten_adamantite.json
 50cd33257c180be1fa4abbefdef77e536728c46f data/c/tags/item/buckets/molten_aeternium.json
+4136de0a152ed441692bdfd233deecf75d59bc53 data/c/tags/item/buckets/molten_aethersent.json
 a80aba2578b0c471dae87494285657d73fc47056 data/c/tags/item/buckets/molten_aluminum.json
+5bad229e09090182617eab7931489c47015d774a data/c/tags/item/buckets/molten_amaramber.json
+5259eb2c0ea556bab9f09c92a2e2c0e4b8f6dd8b data/c/tags/item/buckets/molten_ancient_scrap.json
 d624695e0f0d7466a94d2205a2c75b82b6690be1 data/c/tags/item/buckets/molten_andesite.json
 71c707fca9c3d57e381a27df23133ddbb2363aa9 data/c/tags/item/buckets/molten_andesite_alloy.json
 efd305b62e5e8f7c2f52285191e4cc78f3f5cbe4 data/c/tags/item/buckets/molten_aquarium.json
@@ -14,9 +17,11 @@ a30b40c5817fe16a48224a09a3c23aaaad1cc531 data/c/tags/item/buckets/molten_celesti
 7f41933db513847da7d2ed0d1c3dda25a03a4e38 data/c/tags/item/buckets/molten_cincinnasite.json
 4cccccdb91a446852e0c2bfa5fcd33eba4ae59e3 data/c/tags/item/buckets/molten_constantan.json
 d7c468ac332f15269b0a348881b6ea8609b66ab8 data/c/tags/item/buckets/molten_copper.json
+877439142e5b0b67932003dd2a49bba4c26c9baa data/c/tags/item/buckets/molten_deepsilver.json
 07e5c6024c8d7fbfe9b82556036341490030897a data/c/tags/item/buckets/molten_durasteel.json
 b46003218b334a24f89fd007108391d618e3f5d3 data/c/tags/item/buckets/molten_electrum.json
 f1097217438e31f19c09db1cae3ce59563b399d4 data/c/tags/item/buckets/molten_gold.json
+dd57f518ace8a7d8431ccb4fb679fe2f14f689c7 data/c/tags/item/buckets/molten_golem_steel.json
 9003d914e3dfaa755d3e4bddd546367626aee2fb data/c/tags/item/buckets/molten_hallowed.json
 b31eb8fff64ca6d99a2ae76f68a262a50278d839 data/c/tags/item/buckets/molten_iron.json
 044d1147ae67af30d4bdbb4bb360ee2f64fab496 data/c/tags/item/buckets/molten_kyber.json
@@ -41,6 +46,7 @@ d0d81a97fcd62bcf16a8ea958e25da349bb4ff0e data/c/tags/item/buckets/molten_palladi
 bd6e82b3a02e224456c6615a096380cf70e9edbc data/c/tags/item/buckets/molten_prometheum.json
 aad9a6926bf6831a8b83d352c9e57218a29fa3d5 data/c/tags/item/buckets/molten_quadrillum.json
 2b0b09eee9f7f25a22b98cff346099abaccff9dd data/c/tags/item/buckets/molten_runite.json
+968e1066f8d2ad6eba7d5f18a78800fb7079ab9a data/c/tags/item/buckets/molten_shadoline.json
 2a6a92f7a4635a9eba2d7ae37257c88a297b1741 data/c/tags/item/buckets/molten_silver.json
 9405eee0b22e7723f292f7ad56664ccb8a6caacc data/c/tags/item/buckets/molten_starrite.json
 5aaaacc4af63f950ddc34330ab30c58b72f05f6c data/c/tags/item/buckets/molten_star_platinum.json
@@ -48,23 +54,29 @@ aad9a6926bf6831a8b83d352c9e57218a29fa3d5 data/c/tags/item/buckets/molten_quadril
 c205019c23134ef38a1ecab9986f05eecce99246 data/c/tags/item/buckets/molten_stormyx.json
 b5d63bf21d111ab8dd923fe9d8d0e33dc0e655a8 data/c/tags/item/buckets/molten_terminite.json
 e33f186a3f301e4d2fe489d2ba4c600b6922da4e data/c/tags/item/buckets/molten_thallasium.json
+4cf319b3e4c5e94cc3158efcd33b5504b3f63582 data/c/tags/item/buckets/molten_thermal_springstone.json
 96612943922bbd4908f66e4be8970d1e686a2093 data/c/tags/item/buckets/molten_tin.json
 87838499467667ae5223d39bcc534d706072c27e data/c/tags/item/buckets/molten_titanium.json
 14f530addb628c3498fd92a2434d8afd4933280d data/c/tags/item/buckets/molten_tungsten.json
+2be69b58044e39598fbcddadae2563442124eb80 data/c/tags/item/buckets/molten_unrealium.json
 b3d5b2a7ec9ed7f3d1224928fd693acd58a75f76 data/c/tags/item/buckets/molten_uranium.json
 574868b426f8484c74e31d94ea75d667ab704b92 data/c/tags/item/buckets/molten_zinc.json
+c9f1c0b839499081396f55643d33420815ef5d8e data/c/tags/item/crushed_raw_materials/ancient_scrap.json
 aec5e8df622c895f496a1cba86b7c422acf20c99 data/c/tags/item/crushed_raw_materials/andesite.json
 46504d8ab35fb43448128b6f6976912697401de7 data/c/tags/item/crushed_raw_materials/morkite.json
-c51a660dcffd1f99da2600fe57dfd7f171150264 data/c/tags/item/crushed_raw_materials/netherite_scrap.json
 5667e5d87a9e0b9df157c00e25f04317f49e1bc6 data/c/tags/item/crushed_raw_materials/tungsten.json
 ad4232fa4b5d295cdceafe0282a170f3668b5786 data/c/tags/item/dirty_dusts/adamantite.json
+61a7e110448206c0329071c4e4fe1de91d6a63d0 data/c/tags/item/dirty_dusts/aethersent.json
 b0fa4c3757bf9a2d9c4d2fea9aaa35f8cb364744 data/c/tags/item/dirty_dusts/aluminum.json
+394fda765f627dbabf9f5d7168176f57f5ce7d1a data/c/tags/item/dirty_dusts/amaramber.json
+286bfed14ab6bb8e53d1ee4fc4b0e42361b8b772 data/c/tags/item/dirty_dusts/ancient_scrap.json
 4e4562e1ad0ea8c6c130510f1ed4396f9a9ce982 data/c/tags/item/dirty_dusts/andesite.json
 ce991578ecf1a85cf2fff8c6964d239ada0d5f24 data/c/tags/item/dirty_dusts/aquarium.json
 72605ac4861b365bf12b87f4255aa54ec0c42e98 data/c/tags/item/dirty_dusts/banglum.json
 e2edce4153c9adc6f16bedaf036f5b228c330f62 data/c/tags/item/dirty_dusts/carmot.json
 1f8c676cca101b27cd73d88645deba72a9aefe17 data/c/tags/item/dirty_dusts/cincinnasite.json
 8c8ba423c69955751a36cc59550c586b9d5c67f8 data/c/tags/item/dirty_dusts/copper.json
+8929e59d4ffab09ac51bc22811cab627a7ed9df6 data/c/tags/item/dirty_dusts/deepsilver.json
 a49becb9e0f8532c6dbd9880d69bf1200a4a8261 data/c/tags/item/dirty_dusts/gold.json
 b03223440d35e3594030f5a3cf255aa4df10a510 data/c/tags/item/dirty_dusts/iron.json
 02e1642dd4503074d10f199fb45bd0f695086c28 data/c/tags/item/dirty_dusts/kyber.json
@@ -73,7 +85,6 @@ b03223440d35e3594030f5a3cf255aa4df10a510 data/c/tags/item/dirty_dusts/iron.json
 e8624f60160588b27c2a877c7749fdbdc04cbb19 data/c/tags/item/dirty_dusts/manganese.json
 0b00e1accae0a5507b360b3e5a43b28248872123 data/c/tags/item/dirty_dusts/midas_gold.json
 c05974a4aef250f61df615d22b295ac46bfa1955 data/c/tags/item/dirty_dusts/mythril.json
-dc68dbff145c18d6a536193133ac3fbe1a0b95fd data/c/tags/item/dirty_dusts/netherite_scrap.json
 d067d7360ec4516c5cfae573ebe00c1e2f8ee3e4 data/c/tags/item/dirty_dusts/nickel.json
 d791a8e7494f26cabe670caa4991b450d79f6576 data/c/tags/item/dirty_dusts/orichalcum.json
 f89fc0faaa130def53e8c66bd5e2dcee7be7a6e3 data/c/tags/item/dirty_dusts/osmium.json
@@ -82,6 +93,7 @@ f69817f620480966772b28286956256fb42d195e data/c/tags/item/dirty_dusts/palladium.
 3403f8fd993ae4c3aea844ed9fde5e22e39bb491 data/c/tags/item/dirty_dusts/prometheum.json
 13c2e4fca76eb533b5f4a853a86b9c98955cab9e data/c/tags/item/dirty_dusts/quadrillum.json
 0f1037ca86f2a3643eb131bb07caec2fa3f0fe8a data/c/tags/item/dirty_dusts/runite.json
+fd54c794b6b2d212f9a3942e7793e9546e070000 data/c/tags/item/dirty_dusts/shadoline.json
 41b8d1a86eda203b4cf5dedcd4337a8fbf55d964 data/c/tags/item/dirty_dusts/silver.json
 82f3509ba5d1ede77e45d4136ed1205873aab047 data/c/tags/item/dirty_dusts/starrite.json
 551faff8e5cdec4203edcf7c4e8ebfe29c9adfd2 data/c/tags/item/dirty_dusts/stormyx.json
@@ -92,7 +104,10 @@ f69817f620480966772b28286956256fb42d195e data/c/tags/item/dirty_dusts/palladium.
 507cb9a98f20a4bcb720f15e6c189efb8a36f314 data/c/tags/item/dirty_dusts/uranium.json
 1413dc2c24207b6e19544bb59fdbe241df0be920 data/c/tags/item/dirty_dusts/zinc.json
 ff6575aed1a6eba8b735686863b1ff97653f3054 data/c/tags/item/dusts/adamantite.json
+e48effde3f643c4c4befb2cebb1ab40984df6e72 data/c/tags/item/dusts/aethersent.json
 38c7c2ae719ea0aceddf2cbcb8193f56da768641 data/c/tags/item/dusts/aluminum.json
+b196217b025dea1ef9d05b8ab5fc4293bbd192ce data/c/tags/item/dusts/amaramber.json
+b14e25449373dc57e97778cf9750d148d6b5c5d2 data/c/tags/item/dusts/ancient_scrap.json
 89daf73604f86e549b8a77ff7c788d8667db9083 data/c/tags/item/dusts/andesite.json
 1b236528057de8435c8fe9b136c34216d96f373e data/c/tags/item/dusts/aquarium.json
 a0ba46969385a5792c5bdbd62feb4920a3e74676 data/c/tags/item/dusts/banglum.json
@@ -101,6 +116,7 @@ ccf2b6726dcff9c5300f5eb2d48b9ca88f8b0876 data/c/tags/item/dusts/carmot.json
 68e1252420da1abf3f776a48cd7c4124c21a976c data/c/tags/item/dusts/celestium.json
 24438d12685295a0415ceac4dd322dbe4154b5f6 data/c/tags/item/dusts/cincinnasite.json
 da0da064478d46a1561867855440cb3a4cd791cf data/c/tags/item/dusts/copper.json
+7e5397ea0a421923d5498ab5115e6a8ffb474883 data/c/tags/item/dusts/deepsilver.json
 2139331a707a6427810f9b334e586d6a0acf1057 data/c/tags/item/dusts/durasteel.json
 883a8e669ef128196efd3d433c8a49cc043133d0 data/c/tags/item/dusts/gold.json
 8638ce63eac402157de0b03b4e8b7be6df3b4db5 data/c/tags/item/dusts/hallowed.json
@@ -112,7 +128,6 @@ b5985048da8148d8abd4a2ec19e36e6113bb1e67 data/c/tags/item/dusts/lead.json
 ea83ed3fd89e9b849a358f625f6c5a71bf7d29fd data/c/tags/item/dusts/metallurgium.json
 9adfbc0295f8d788437ffe4b9973ae2ef3c90c9e data/c/tags/item/dusts/midas_gold.json
 095a9c72fe9e859f177a424d9e4954290863f26d data/c/tags/item/dusts/mythril.json
-012b86a01152807eb4d1c8a25e141dbb984572fd data/c/tags/item/dusts/netherite_scrap.json
 84a75d7438bd0f47b621dd6cf0ef7dc9c4294334 data/c/tags/item/dusts/nickel.json
 f79ed2a3621fb9deae399c4392d4964525adfff8 data/c/tags/item/dusts/orichalcum.json
 fad72b0bdfc6fef088ab4f51a75df1a78dc0e463 data/c/tags/item/dusts/osmium.json
@@ -121,6 +136,7 @@ db570d6582b6360bafa7d8e2b226f7c8060eb042 data/c/tags/item/dusts/platinum.json
 fb0ae78b5f5fe251604ddb0d5831e0a20abf8606 data/c/tags/item/dusts/prometheum.json
 32df1ae25b9cea20867255ecca01e9b7446e818a data/c/tags/item/dusts/quadrillum.json
 83a68ec2d0ec81e3a90395047e59b4773c5911e6 data/c/tags/item/dusts/runite.json
+a1abc431139ded0ca9a93f270c32eb92f7efd39e data/c/tags/item/dusts/shadoline.json
 dba18cd9f651c21e205eab0c260345b2d4226310 data/c/tags/item/dusts/silver.json
 ceae75d9ccb8529a4ecf7fc9cf38671608886951 data/c/tags/item/dusts/starrite.json
 6fa2562744e7d45a3f0a6644be988dca4b819d7f data/c/tags/item/dusts/star_platinum.json
@@ -143,6 +159,7 @@ c723e1c76fc4cec715aad67455aa87dceec46553 data/c/tags/item/ingots/morkite.json
 77ceb95ffe0a948517391c363a2525c903aa2410 data/c/tags/item/ingots/thallasium.json
 ab838d0ef766d1c68688ca63c81a246d15fdcf53 data/c/tags/item/ingots/unobtainium.json
 568e4c653f2d55fcc8cdc3c128b3456fde7b0090 data/c/tags/item/raw_materials/adamantite.json
+247aee12a6e6b11bc828714f09f754e8d2fa6999 data/c/tags/item/raw_materials/ancient_scrap.json
 30094307b9aecd9ae735bad8f651d6cb55328bfb data/c/tags/item/raw_materials/aquarium.json
 471dd935843e2d7d28a5261df5b6358bb0a0a90f data/c/tags/item/raw_materials/banglum.json
 6249d34c6ec337218a9eb67a39b1b43f814b33ed data/c/tags/item/raw_materials/carmot.json

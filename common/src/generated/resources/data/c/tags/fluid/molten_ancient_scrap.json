@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "createmetalwork:flowing_molten_ancient_scrap",
+      "required": false
+    },
+    {
+      "id": "createmetalwork:molten_ancient_scrap",
+      "required": false
+    }
+  ]
+}

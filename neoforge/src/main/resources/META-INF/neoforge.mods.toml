@@ -67,3 +67,17 @@ type="optional"
 versionRange="[1.0.0,)"
 ordering="AFTER"
 side="BOTH"
+# Same again: oreganizedLead rewrites its two molten lead recipes.
+[[dependencies.${mod_id}]]
+modId="oreganized"
+type="optional"
+versionRange="[0.0.0,)"
+ordering="AFTER"
+side="BOTH"
+# Same again: propulsionCrushing switches off its three platinum crushing recipes.
+[[dependencies.${mod_id}]]
+modId="createpropulsion"
+type="optional"
+versionRange="[0.0.0,)"
+ordering="AFTER"
+side="BOTH"

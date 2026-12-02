@@ -1,4 +1,4 @@
-### ***3.1.0***
+### ***3.2.0***
 
 ---
 
@@ -58,7 +58,7 @@ Format: `name`, or `name|maxStack`
 [items]
 item = [
   "andesite_dust",
-  "crushed_netherite_scrap",
+  "crushed_ancient_scrap",
   "my_alloy_dust|16"
 ]
 ```

@@ -1,0 +1,52 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "createmetallurgy"
+    },
+    {
+      "type": "neoforge:not",
+      "value": {
+        "type": "neoforge:tag_empty",
+        "tag": "c:nuggets/thermal_springstone"
+      }
+    },
+    {
+      "type": "createmetalwork:enabled",
+      "id": "molten_thermal_springstone"
+    }
+  ],
+  "type": "createmetallurgy:melting",
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "createmetallurgy"
+      ]
+    },
+    {
+      "condition": "fabric:tags_populated",
+      "registry": "minecraft:item",
+      "values": [
+        "c:nuggets/thermal_springstone"
+      ]
+    },
+    {
+      "condition": "createmetalwork:enabled",
+      "id": "molten_thermal_springstone"
+    }
+  ],
+  "heat_requirement": "heated",
+  "ingredients": [
+    {
+      "tag": "c:nuggets/thermal_springstone"
+    }
+  ],
+  "processing_time": 4,
+  "results": [
+    {
+      "amount": 10,
+      "id": "createmetalwork:molten_thermal_springstone"
+    }
+  ]
+}
