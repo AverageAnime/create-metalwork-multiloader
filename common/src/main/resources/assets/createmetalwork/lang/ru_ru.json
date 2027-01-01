@@ -69,7 +69,7 @@
   "createmetalwork.configuration.blocks.tooltip": "Настроить параметры блоков.",
   "createmetalwork.configuration.compat": "Совместимость",
   "createmetalwork.configuration.compat.tooltip": "Настроить интеграцию с другими модами.",
-  "createmetalwork.configuration.create": "Create",
+  "createmetalwork.configuration.create": "Создать",
   "createmetalwork.configuration.create.tooltip": "Настроить интеграцию с Create.",
   "createmetalwork.configuration.expanded_basin_fluids": "Расширенные жидкости чаши",
   "createmetalwork.configuration.expanded_basin_fluids.tooltip": "Если включено, чаша Create вмещает по 4 разные жидкости с каждой стороны вместо 2: 4 входа, чтобы рецепты могли требовать больше жидких ингредиентов, и 4 выхода, чтобы они могли производить больше. Отключение возвращает поведение Create по умолчанию и удаляет жидкости из дополнительных входных и выходных слотов. Требуется перезапуск мира.",
@@ -245,5 +245,5 @@
   "item.createmetalwork.unobtainium_dust": "Анобтаниевая пыль",
   "item.createmetalwork.uranium_dust": "Урановая пыль",
   "item.createmetalwork.zinc_dust": "Цинковая пыль",
-  "tab.createmetalwork": "Create: Metalwork"
+  "tab.createmetalwork": "Create: Металлургия"
 }
